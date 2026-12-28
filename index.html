@@ -1,1 +1,80 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAFIA NIGHT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
+main{max-width:450px;margin:auto;padding:35px 20px}
+h1{color:#c32130;font-size:38px;letter-spacing:3px;margin-top:55px}
+p{color:#999;line-height:1.8}
+.panel{background:#171717;border:1px solid #492027;border-radius:14px;padding:22px;margin-top:30px}
+input{width:100%;padding:15px;margin:10px 0;background:#080808;border:1px solid #493036;border-radius:8px;color:white;font-size:16px}
+button{width:100%;padding:15px;margin-top:12px;background:#a91d2b;border:0;border-radius:8px;color:white;font-size:16px;font-weight:bold}
+.secondary{background:#292020}
+.hidden{display:none}
+.code{font-size:30px;color:#ed4552;letter-spacing:5px;padding:15px;direction:ltr}
+</style>
+</head>
+<body>
+<main>
+<h1>MAFIA NIGHT</h1>
+<p>TRUST NO ONE</p>
+<section id="home">
+<div class="panel">
+<h3>🌑 ادخل عالم المافيا</h3>
+<p>اكتب اسمك لبدء ليلة الغموض</p>
+<input id="name" placeholder="اسم اللاعب" maxlength="16">
+<button onclick="create()">إنشاء غرفة خاصة</button>
+<hr>
+<input id="join" placeholder="رمز دعوة الغرفة" maxlength="6">
+<button class="secondary" onclick="enter()">الانضمام إلى غرفة</button>
+</div>
+</section>
+<section id="room" class="hidden">
+<h2>🩸 غرفة المافيا</h2>
+<p id="welcome"></p>
+<div class="panel">
+<p>رمز الدعوة</p>
+<div class="code" id="code"></div>
+<button onclick="copyCode()">نسخ الرمز</button>
+<p>بانتظار ربط اللاعبين بالخادم...</p>
+</div>
+<button class="secondary" onclick="back()">رجوع</button>
+</section>
+</main>
+<script>
+let roomCode="";
+function show(n){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("room").classList.remove("hidden");
+document.getElementById("welcome").textContent="مرحباً "+n;
+document.getElementById("code").textContent=roomCode;
+}
+function create(){
+let n=document.getElementById("name").value.trim();
+if(!n)return alert("اكتب اسمك أولاً");
+roomCode=Math.random().toString(36).slice(2,8).toUpperCase();
+show(n);
+}
+function enter(){
+let n=document.getElementById("name").value.trim();
+let c=document.getElementById("join").value.trim().toUpperCase();
+if(!n)return alert("اكتب اسمك أولاً");
+if(c.length!==6)return alert("أدخل رمزاً من 6 أحرف");
+roomCode=c;show(n);
+}
+function back(){
+document.getElementById("room").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+}
+function copyCode(){
+navigator.clipboard.writeText(roomCode).then(()=>alert("تم نسخ الرمز")).catch(()=>alert(roomCode));
+}
+</script>
+</body>
+</html>
+
